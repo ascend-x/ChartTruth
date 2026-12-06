@@ -1,0 +1,57 @@
+{
+  "properties": {
+    "max_err_frac": {
+      "default": 0.0,
+      "title": "Max Err Frac",
+      "type": "number"
+    },
+    "ok": {
+      "title": "Ok",
+      "type": "boolean"
+    },
+    "r2": {
+      "default": 1.0,
+      "title": "R2",
+      "type": "number"
+    },
+    "raster_consistency_px": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raster Consistency Px"
+    },
+    "reason": {
+      "default": "",
+      "title": "Reason",
+      "type": "string"
+    },
+    "tick_step": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tick Step"
+    },
+    "x_r2": {
+      "default": 1.0,
+      "title": "X R2",
+      "type": "number"
+    }
+  },
+  "required": [
+    "ok"
+  ],
+  "title": "VerifierReport",
+  "type": "object"
+}

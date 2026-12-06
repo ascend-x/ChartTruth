@@ -1,0 +1,62 @@
+{
+  "blind": {
+    "first_option": {
+      "accuracy": 0.1875,
+      "n": 80
+    },
+    "oracle": {
+      "accuracy": 0.175,
+      "n": 80
+    },
+    "random": {
+      "accuracy": 0.2,
+      "n": 80
+    }
+  },
+  "mismatched": {
+    "first_option": {
+      "accuracy": 0.1875,
+      "confident_non_refusal_rate": 0.0,
+      "n": 80
+    },
+    "oracle": {
+      "accuracy": 0.1875,
+      "confident_non_refusal_rate": 0.0,
+      "n": 80
+    },
+    "random": {
+      "accuracy": 0.225,
+      "confident_non_refusal_rate": 0.0,
+      "n": 80
+    }
+  },
+  "paraphrase": {
+    "first_option": {
+      "n": 40,
+      "spread": 0.0,
+      "variants": {
+        "v0": 0.15,
+        "v1": 0.15,
+        "v2": 0.15
+      }
+    },
+    "oracle": {
+      "n": 40,
+      "spread": 0.0,
+      "variants": {
+        "v0": 1.0,
+        "v1": 1.0,
+        "v2": 1.0
+      }
+    },
+    "random": {
+      "n": 40,
+      "spread": 0.0,
+      "variants": {
+        "v0": 0.2,
+        "v1": 0.2,
+        "v2": 0.2
+      }
+    }
+  }
+}

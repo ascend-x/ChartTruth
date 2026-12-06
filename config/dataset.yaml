@@ -1,0 +1,23 @@
+dev:
+  count: 60
+  seed: 2026
+test:
+  count: 400
+  seed: 6042026
+chart_types:
+  - bar
+  - hbar
+  - gbar
+  - line
+  - scatter
+  - sbar
+  - mline
+tolerance:
+  svg_max_err_frac: 0.005
+  axis_min_r2: 0.999
+  raster_max_err_px: 1.5
+controls:
+  blind_limit: 200
+  mismatched_limit: 200
+  metamorphic_limit: 80
+  paraphrase_limit: 100

@@ -1,0 +1,17 @@
+services:
+  charttruth:
+    build: .
+    volumes:
+      - .:/app
+    working_dir: /app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - OPENROUTER_API_KEY
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - PYTHONPATH=/app/src
+      - MPLBACKEND=Agg
+      - PYTHONHASHSEED=0

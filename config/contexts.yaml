@@ -1,0 +1,319 @@
+contexts:
+  - id: revenue
+    title: Quarterly Revenue by Region
+    x_title: Region
+    y_title: Revenue (USD M)
+    unit: USD M
+    number_format: ",.1f"
+    value_range: [12.0, 240.0]
+    categories:
+      - North America
+      - Europe
+      - APAC
+      - LATAM
+      - India
+      - Middle East
+      - ANZ
+      - Nordics
+      - DACH
+      - Benelux
+      - Iberia
+      - Southeast Asia
+      - Japan
+      - South Korea
+      - Canada
+      - Brazil
+      - Mexico
+      - UK
+      - France
+      - Italy
+
+  - id: defects
+    title: Defect Rate by Manufacturing Plant
+    x_title: Plant
+    y_title: Defects per 1k Units
+    unit: per 1k
+    number_format: ",.1f"
+    value_range: [2.0, 48.0]
+    categories:
+      - Pune-1
+      - Pune-2
+      - Chennai-A
+      - Chennai-B
+      - Austin
+      - Monterrey
+      - Brno
+      - Gdansk
+      - Suzhou
+      - Penang
+      - Batam
+      - Haiphong
+      - Rayong
+      - Leipzig
+      - Turin
+      - Coventry
+      - Toledo
+      - Flint
+      - Manaus
+      - Tanger
+
+  - id: latency
+    title: API p95 Latency by Microservice
+    x_title: Service
+    y_title: p95 Latency (ms)
+    unit: ms
+    number_format: ",.0f"
+    value_range: [18.0, 480.0]
+    categories:
+      - Auth
+      - Gateway
+      - Search
+      - Checkout
+      - Billing
+      - Inventory
+      - Pricing
+      - Cart
+      - Shipping
+      - Notify
+      - Profile
+      - Analytics
+      - Fraud
+      - Ledger
+      - Media
+      - Feed
+      - Recommendations
+      - Webhook
+      - Audit
+      - Session
+
+  - id: hospital_wait
+    title: Median Hospital Ward Wait Time
+    x_title: Ward
+    y_title: Wait Time (min)
+    unit: min
+    number_format: ",.0f"
+    value_range: [8.0, 145.0]
+    categories:
+      - Emergency
+      - Radiology
+      - Cardiology
+      - Orthopedics
+      - Pediatrics
+      - Neurology
+      - Oncology
+      - Maternity
+      - Outpatient
+      - Dermatology
+      - ENT
+      - Ophthalmology
+      - Urology
+      - Nephrology
+      - Psychiatry
+      - Rehab
+      - Surgery Prep
+      - Triage
+      - Lab Draw
+      - Pharmacy
+
+  - id: energy
+    title: Net Electricity Generation by Source
+    x_title: Source
+    y_title: Output (GWh)
+    unit: GWh
+    number_format: ",.1f"
+    value_range: [15.0, 320.0]
+    categories:
+      - Solar PV
+      - Onshore Wind
+      - Offshore Wind
+      - Hydro
+      - Nuclear
+      - Natural Gas
+      - Geothermal
+      - Biomass
+      - Pumped Storage
+      - Battery
+      - Tidal
+      - Concentrated Solar
+      - Cogeneration
+      - Coal
+      - Biogas
+      - Waste-to-Energy
+      - Fuel Cell
+      - Microgrid
+      - Wave
+      - Green H2
+
+  - id: ad_conversions
+    title: Campaign Conversions by Channel
+    x_title: Channel
+    y_title: Conversions (k)
+    unit: k
+    number_format: ",.1f"
+    value_range: [5.0, 120.0]
+    categories:
+      - Paid Search
+      - Paid Social
+      - Organic Search
+      - Email
+      - Affiliate
+      - Display
+      - Video
+      - Podcast
+      - Referral
+      - Direct
+      - Partner
+      - Events
+      - Webinar
+      - SMS
+      - App Push
+      - Newsletter
+      - Community
+      - Retargeting
+      - Sponsored
+      - PR
+
+  - id: churn
+    title: Monthly Customer Churn by Cohort
+    x_title: Segment
+    y_title: Churn Rate (%)
+    unit: "%"
+    number_format: ",.1f"
+    value_range: [1.5, 22.0]
+    categories:
+      - Starter
+      - Growth
+      - Pro
+      - Enterprise
+      - Education
+      - Nonprofit
+      - GovCloud
+      - Agency
+      - Retail
+      - FinTech
+      - HealthTech
+      - Logistics
+      - Media
+      - Gaming
+      - SaaS-SMB
+      - Mid-Market
+      - Trial-Paid
+      - Annual
+      - Monthly
+      - Legacy
+
+  - id: crop_yield
+    title: Wheat Yield by Agricultural District
+    x_title: District
+    y_title: Yield (t/ha)
+    unit: t/ha
+    number_format: ",.2f"
+    value_range: [2.0, 9.5]
+    categories:
+      - Ludhiana
+      - Karnal
+      - Indore
+      - Nashik
+      - Belgaum
+      - Thanjavur
+      - Guntur
+      - Kota
+      - Hisar
+      - Patiala
+      - Meerut
+      - Agra
+      - Bhopal
+      - Ujjain
+      - Rajkot
+      - Surat
+      - Warangal
+      - Mysuru
+      - Salem
+      - Nagpur
+
+  - id: ticket_response
+    title: First Response Time by Ticket Tier
+    x_title: Queue
+    y_title: Response Time (hrs)
+    unit: hrs
+    number_format: ",.1f"
+    value_range: [0.5, 36.0]
+    categories:
+      - Sev-1
+      - Sev-2
+      - Sev-3
+      - VIP
+      - Billing-Escalation
+      - Security
+      - Onboarding
+      - API-Support
+      - Bug-Report
+      - Feature-Req
+      - Account-Access
+      - Compliance
+      - Data-Export
+      - SSO-Setup
+      - Mobile
+      - Partner-Desk
+      - Renewal
+      - Hardware
+      - Localization
+      - General
+
+  - id: warehouse
+    title: Daily Warehouse Throughput by Hub
+    x_title: Hub
+    y_title: Parcels (k/day)
+    unit: k/day
+    number_format: ",.0f"
+    value_range: [20.0, 420.0]
+    categories:
+      - Bhiwandi
+      - Hosur
+      - Gurgaon
+      - Kolkata-East
+      - Ahmedabad
+      - Hyderabad-West
+      - Memphis
+      - Louisville
+      - Reno
+      - Newark
+      - Venlo
+      - Duisburg
+      - Zaragoza
+      - Lyon
+      - Chiba
+      - Incheon
+      - Jurong
+      - Bangkok-N
+      - Sydney-W
+      - Toronto-E
+
+  - id: scatter_adspend
+    title: Ad Spend vs Weekly Signups
+    x_title: Ad Spend ($k)
+    y_title: Weekly Signups
+    unit: signups
+    number_format: ",.0f"
+    value_range: [40.0, 600.0]
+    categories:
+      - C01
+      - C02
+      - C03
+      - C04
+      - C05
+      - C06
+      - C07
+      - C08
+      - C09
+      - C10
+      - C11
+      - C12
+      - C13
+      - C14
+      - C15
+      - C16
+      - C17
+      - C18
+      - C19
+      - C20

@@ -1,0 +1,70 @@
+[project]
+name = "charttruth"
+version = "2.0.0"
+description = "Verified Chart-Reasoning Stress-Test Factory (Innodata AI Hackathon Track 2)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pydantic>=2.10",
+  "typer>=0.15",
+  "vl-convert-python>=1.7",
+  "lxml>=5.3",
+  "pillow>=11.0",
+  "numpy>=2.1",
+  "opencv-python-headless>=4.10",
+  "pyyaml>=6.0",
+  "litellm>=1.60",
+  "tenacity>=9.0",
+  "diskcache>=5.6",
+  "pandas>=2.2",
+  "pyarrow>=18.0",
+  "duckdb>=1.1",
+  "scipy>=1.14",
+  "statsmodels>=0.14",
+  "matplotlib>=3.9",
+  "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "hypothesis>=6.122",
+  "mutmut>=3.2",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "types-PyYAML>=6.0",
+]
+
+[project.scripts]
+charttruth = "charttruth.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/charttruth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008", "B905"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/charttruth/grade.py"]
+also_copy = ["src/", "config/", "tests/"]
+pytest_add_cli_args_test_selection = ["tests/test_parser_grader.py"]

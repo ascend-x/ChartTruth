@@ -1,0 +1,91 @@
+{
+  "config_hash": "fdd5bf4f89a76b54",
+  "coverage": {
+    "axis": {
+      "linear_zero": 28,
+      "log": 14,
+      "truncated": 18
+    },
+    "chart_type": {
+      "bar": 9,
+      "gbar": 9,
+      "hbar": 9,
+      "line": 9,
+      "mline": 8,
+      "sbar": 8,
+      "scatter": 8
+    },
+    "data_labels": {
+      "False": 30,
+      "True": 30
+    },
+    "distractors": {
+      "0": 20,
+      "1": 20,
+      "3": 20
+    },
+    "gridlines": {
+      "False": 30,
+      "True": 30
+    },
+    "label_rotation": {
+      "0": 43,
+      "45": 17
+    },
+    "legend_similarity": {
+      "distinct": 8,
+      "near_gray": 8,
+      "none": 35,
+      "similar": 9
+    },
+    "min_gap": {
+      "0.035": 12,
+      "0.075": 12,
+      "0.14": 12,
+      "0.25": 24
+    },
+    "n_items_band": {
+      "13-18": 9,
+      "3-5": 17,
+      "6-8": 17,
+      "9-10": 17
+    },
+    "raster_tier": {
+      "clean": 20,
+      "hard": 20,
+      "mild": 20
+    }
+  },
+  "items_sha256": "6b62860aca572a962e481a3ae5c50bd1f7b2e2e96c64430f8b51a69a9d899f00",
+  "max_raster_consistency_px": 0.5,
+  "max_svg_err_frac": 0.004199,
+  "mean_svg_err_frac": 0.001825,
+  "question_type_counts": {
+    "COMPARE": 60,
+    "COMPUTE_DIFF": 60,
+    "COMPUTE_RATIO": 60,
+    "COUNT_THRESH": 44,
+    "EXTREMUM": 46,
+    "INTEGRITY_LOG": 43,
+    "INTEGRITY_TRUNC": 46,
+    "LEGEND_LOOKUP": 25,
+    "RANK_TOPK": 27,
+    "READ": 120,
+    "READ_PROBE": 581,
+    "TREND_MAXJUMP": 14
+  },
+  "rejected_events": 0,
+  "rejects_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requested_charts": 60,
+  "role_counts": {
+    "main": 485,
+    "metamorphic": 60,
+    "probe": 581
+  },
+  "schema_version": "2.0",
+  "seed": 2026,
+  "split": "dev",
+  "svg_bundle_sha256": "fc3c0112e552f2a2d87e6f31bdbb2360fb82fac19ac5ef40c9f3ca29e6890838",
+  "total_items": 1126,
+  "verified_charts": 60
+}

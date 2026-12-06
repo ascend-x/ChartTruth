@@ -1,0 +1,21 @@
+{
+  "max_raster_px": 0.5,
+  "max_svg_err_frac": 0.004386,
+  "mean_svg_err_frac": 0.001742,
+  "n_per_type": 200,
+  "overall_pass_rate": 0.9986,
+  "pass_rate_by_type": {
+    "bar": 1.0,
+    "gbar": 1.0,
+    "hbar": 1.0,
+    "line": 0.995,
+    "mline": 0.995,
+    "sbar": 1.0,
+    "scatter": 1.0
+  },
+  "reject_reasons": {
+    "line:geometry_value_mismatch:0.00532": 1,
+    "mline:geometry_value_mismatch:0.00525": 1
+  },
+  "total_charts": 1400
+}

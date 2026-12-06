@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "AxisSpec": {
+      "properties": {
+        "domain": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "number_format": {
+          "default": ",.0f",
+          "title": "Number Format",
+          "type": "string"
+        },
+        "scale": {
+          "default": "linear",
+          "enum": [
+            "linear",
+            "log"
+          ],
+          "title": "Scale",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "AxisSpec",
+      "type": "object"
+    },
+    "DifficultyMeta": {
+      "properties": {
+        "axis": {
+          "enum": [
+            "linear_zero",
+            "truncated",
+            "log"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "data_labels": {
+          "title": "Data Labels",
+          "type": "boolean"
+        },
+        "distractors": {
+          "title": "Distractors",
+          "type": "integer"
+        },
+        "gridlines": {
+          "title": "Gridlines",
+          "type": "boolean"
+        },
+        "label_rotation": {
+          "enum": [
+            0,
+            45,
+            90
+          ],
+          "title": "Label Rotation",
+          "type": "integer"
+        },
+        "legend_similarity": {
+          "enum": [
+            "none",
+            "distinct",
+            "similar",
+            "near_gray"
+          ],
+          "title": "Legend Similarity",
+          "type": "string"
+        },
+        "min_gap_level": {
+          "title": "Min Gap Level",
+          "type": "number"
+        },
+        "n_items": {
+          "title": "N Items",
+          "type": "integer"
+        },
+        "raster_tier": {
+          "enum": [
+            "clean",
+            "mild",
+            "hard"
+          ],
+          "title": "Raster Tier",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "n_items",
+        "min_gap_level",
+        "axis",
+        "gridlines",
+        "data_labels",
+        "label_rotation",
+        "legend_similarity",
+        "distractors",
+        "raster_tier"
+      ],
+      "title": "DifficultyMeta",
+      "type": "object"
+    },
+    "Series": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "x_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X Values"
+        }
+      },
+      "required": [
+        "name",
+        "values"
+      ],
+      "title": "Series",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "categories": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Categories",
+      "type": "array"
+    },
+    "chart_type": {
+      "enum": [
+        "bar",
+        "hbar",
+        "gbar",
+        "line",
+        "scatter",
+        "sbar",
+        "mline"
+      ],
+      "title": "Chart Type",
+      "type": "string"
+    },
+    "context_id": {
+      "title": "Context Id",
+      "type": "string"
+    },
+    "data_labels": {
+      "default": false,
+      "title": "Data Labels",
+      "type": "boolean"
+    },
+    "difficulty": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DifficultyMeta"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "extra_reference_lines": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Extra Reference Lines",
+      "type": "array"
+    },
+    "font": {
+      "default": "DejaVu Sans",
+      "title": "Font",
+      "type": "string"
+    },
+    "gridlines": {
+      "default": true,
+      "title": "Gridlines",
+      "type": "boolean"
+    },
+    "label_rotation": {
+      "default": 0,
+      "enum": [
+        0,
+        45,
+        90
+      ],
+      "title": "Label Rotation",
+      "type": "integer"
+    },
+    "palette": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Palette",
+      "type": "array"
+    },
+    "reference_line": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Line"
+    },
+    "schema_version": {
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "series": {
+      "items": {
+        "$ref": "#/$defs/Series"
+      },
+      "title": "Series",
+      "type": "array"
+    },
+    "size": {
+      "default": [
+        640,
+        380
+      ],
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "title": "Size",
+      "type": "array"
+    },
+    "spec_id": {
+      "title": "Spec Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "unit": {
+      "default": "",
+      "title": "Unit",
+      "type": "string"
+    },
+    "x_axis": {
+      "$ref": "#/$defs/AxisSpec"
+    },
+    "y_axis": {
+      "$ref": "#/$defs/AxisSpec"
+    }
+  },
+  "required": [
+    "spec_id",
+    "chart_type",
+    "context_id",
+    "title",
+    "categories",
+    "series",
+    "x_axis",
+    "y_axis",
+    "seed"
+  ],
+  "title": "ChartSpec",
+  "type": "object"
+}

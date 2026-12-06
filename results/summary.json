@@ -1,0 +1,27 @@
+{
+  "first_option": {
+    "accuracy": 0.167,
+    "n_main": 485,
+    "n_total": 1126
+  },
+  "openrouter/anthropic/claude-haiku-4.5": {
+    "accuracy": 0.8636,
+    "n_main": 22,
+    "n_total": 48
+  },
+  "openrouter/openai/gpt-4o-mini": {
+    "accuracy": 0.75,
+    "n_main": 12,
+    "n_total": 29
+  },
+  "oracle": {
+    "accuracy": 1.0,
+    "n_main": 485,
+    "n_total": 1126
+  },
+  "random": {
+    "accuracy": 0.2247,
+    "n_main": 485,
+    "n_total": 1126
+  }
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChartTruth v2 — Diagnostic Evaluation Report</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #dbe3ef; --ink: #0f172a; --muted: #475569; --accent: #2563eb; --good: #16a34a; --warn: #d97706; --bad: #dc2626; }
+    body { font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif; margin: 32px auto; max-width: 1160px; padding: 0 20px; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 24px; }
+    h1 { margin: 0 0 6px 0; font-size: 28px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .metric { font-size: 32px; font-weight: 700; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); margin: 12px 0; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .fig { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; }
+    .fig img { max-width: 100%; height: auto; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .gallery img { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e2e8f0; }
+    .badge-bad { background: #fee2e2; color: #991b1b; }
+    .badge-good { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ChartTruth v2 — Verified Chart-Reasoning Report</h1>
+    <p class="sub">All metrics below are computed deterministically from <code>results/results.parquet</code> and <code>results/analysis.json</code>.</p>
+  </header>
+
+  <h2>1. Headline Accuracy &amp; Costs</h2>
+  <div class="grid">
+    {% for model, m in analysis.headline | dictsort %}
+    <div class="card">
+      <div class="sub"><strong>{{ model }}</strong> (n={{ m.n }})</div>
+      <div class="metric">{{ "%.1f%%" | format(m.accuracy * 100) }}</div>
+      <div class="sub">95% Cluster CI: [{{ "%.1f%%" | format(m.ci_low * 100) }}, {{ "%.1f%%" | format(m.ci_high * 100) }}]</div>
+      <div class="sub">Format err: {{ "%.1f%%" | format(m.format_error_rate * 100) }} · Refusal: {{ "%.1f%%" | format(m.refusal_rate * 100) }}</div>
+      <div class="sub">Latency: {{ m.mean_latency_ms }} ms · Cost: ${{ "%.5f" | format(m.total_cost_usd) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if analysis.figures.difficulty %}
+  <div class="fig">
+    <img src="{{ analysis.figures.difficulty }}" alt="Accuracy vs Difficulty">
+  </div>
+  {% endif %}
+
+  <h2>2. Model Strengths (&ge;90% Accuracy, n&ge;10)</h2>
+  <table>
+    <tr><th>Model</th><th>Condition Slice</th><th>Accuracy</th><th>95% CI</th><th>n</th></tr>
+    {% for model, s_list in analysis.strengths | dictsort %}
+      {% for s in s_list %}
+      <tr>
+        <td>{{ model }}</td>
+        <td><code>{{ s.slice }}</code></td>
+        <td><span class="badge badge-good">{{ "%.1f%%" | format(s.accuracy * 100) }}</span></td>
+        <td>[{{ "%.1f%%" | format(s.ci_low * 100) }}, {{ "%.1f%%" | format(s.ci_high * 100) }}]</td>
+        <td>{{ s.n }}</td>
+      </tr>
+      {% endfor %}
+    {% endfor %}
+  </table>
+
+  <h2>3. Chart Type &times; Question Type Breakdown</h2>
+  {% if analysis.figures.heatmap %}
+  <div class="fig"><img src="{{ analysis.figures.heatmap }}" alt="Chart x Question Heatmap"></div>
+  {% endif %}
+  <table>
+    <tr><th>Model</th><th>Chart Type</th><th>Question Type</th><th>Accuracy</th><th>n</th></tr>
+    {% for row in analysis.by_chart_question %}
+    <tr>
+      <td>{{ row.model }}</td>
+      <td>{{ row.chart_type }}</td>
+      <td>{{ row.question_type }}</td>
+      <td>{{ "%.1f%%" | format(row.accuracy * 100) }}{% if row.low_n %} <span class="badge">low-n</span>{% endif %}</td>
+      <td>{{ row.n }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>4. Perception vs Reasoning Decomposition</h2>
+  <table>
+    <tr><th>Model</th><th>Decomposed Items</th><th>Probe Acc</th><th>Parent Acc</th><th>Gap</th><th>Consistent</th><th>Perception Err</th><th>Arithmetic Err</th><th>Lucky Correct</th></tr>
+    {% for model, d in analysis.decomposition | dictsort %}
+    <tr>
+      <td>{{ model }}</td>
+      <td>{{ d.total_decomposed }}</td>
+      <td>{{ "%.1f%%" | format(d.probe_accuracy * 100) }}</td>
+      <td>{{ "%.1f%%" | format(d.parent_accuracy * 100) }}</td>
+      <td>{{ "%+.1f%%" | format(d.perception_reasoning_gap * 100) }}</td>
+      <td>{{ d.CONSISTENT_CORRECT }}</td>
+      <td>{{ d.PERCEPTION_ERROR }}</td>
+      <td>{{ d.ARITHMETIC_ERROR }}</td>
+      <td>{{ d.LUCKY_CORRECT }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>5. Image Necessity Controls &amp; Metamorphic Consistency</h2>
+  {% if analysis.figures.controls %}
+  <div class="fig"><img src="{{ analysis.figures.controls }}" alt="Controls Comparison"></div>
+  {% endif %}
+  <table>
+    <tr><th>Model</th><th>Blind Acc</th><th>Mismatched Acc</th><th>Paraphrase Spread</th><th>Metamorphic Consistency</th></tr>
+    {% for model, m in analysis.headline | dictsort %}
+    {% set b_info = analysis.controls.get("blind", {}).get(model, {}) %}
+    {% set mm_info = analysis.controls.get("mismatched", {}).get(model, {}) %}
+    {% set p_info = analysis.controls.get("paraphrase", {}).get(model, {}) %}
+    {% set mt_info = analysis.metamorphic.get(model, {}) %}
+    <tr>
+      <td>{{ model }}</td>
+      <td>{{ "%.1f%% (n=%d)" | format(b_info.accuracy * 100, b_info.n) if b_info.get("n", 0) > 0 else "N/A" }}</td>
+      <td>{{ "%.1f%% (n=%d)" | format(mm_info.accuracy * 100, mm_info.n) if mm_info.get("n", 0) > 0 else "N/A" }}</td>
+      <td>{{ "%.1f%%" | format(p_info.spread * 100) if p_info.get("n", 0) > 0 else "N/A" }}</td>
+      <td>{{ "%.1f%% (n=%d)" | format(mt_info.overall_consistency * 100, mt_info.n) if mt_info.get("n", 0) > 0 else "N/A" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>6. Integrity &amp; Truncated-Axis Sensitivity</h2>
+  <table>
+    <tr><th>Model</th><th>INTEGRITY_TRUNC Acc</th><th>INTEGRITY_LOG Acc</th><th>READ (Zero-Based)</th><th>READ (Truncated)</th></tr>
+    {% for model, ig in analysis.integrity | dictsort %}
+    <tr>
+      <td>{{ model }}</td>
+      <td>{{ "%.1f%%" | format(ig.integrity_trunc_acc * 100) if ig.integrity_trunc_acc is not none else "N/A" }}</td>
+      <td>{{ "%.1f%%" | format(ig.integrity_log_acc * 100) if ig.integrity_log_acc is not none else "N/A" }}</td>
+      <td>{{ "%.1f%%" | format(ig.read_zero_acc * 100) if ig.read_zero_acc is not none else "N/A" }}</td>
+      <td>{{ "%.1f%%" | format(ig.read_trunc_acc * 100) if ig.read_trunc_acc is not none else "N/A" }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>7. Calibration &amp; Failure Taxonomy</h2>
+  <div class="grid">
+    {% if analysis.figures.calibration %}
+    <div class="fig"><img src="{{ analysis.figures.calibration }}" alt="Reliability Diagram"></div>
+    {% endif %}
+    {% if analysis.figures.taxonomy %}
+    <div class="fig"><img src="{{ analysis.figures.taxonomy }}" alt="Failure Taxonomy"></div>
+    {% endif %}
+  </div>
+  <table>
+    <tr><th>Model</th><th>ECE</th><th>Overconfident Wrong Rate (&ge;0.8)</th><th>Failure Breakdown</th></tr>
+    {% for model, cal in analysis.calibration | dictsort %}
+    <tr>
+      <td>{{ model }}</td>
+      <td>{{ "%.4f" | format(cal.ece) }}</td>
+      <td>{{ "%.1f%%" | format(cal.overconfident_wrong_rate * 100) }}</td>
+      <td><code>{{ analysis.taxonomy.get(model, {}) }}</code></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>8. Sample Failure Gallery</h2>
+  <div class="gallery">
+    {% for ex in analysis.failure_gallery %}
+    <div class="card">
+      <div><span class="badge badge-bad">{{ ex.failure_mode }}</span> <strong>{{ ex.model }}</strong> · {{ ex.chart_type }} / {{ ex.question_type }}</div>
+      <p>{{ ex.question }}</p>
+      <p class="sub">Gold: <strong>{{ ex.gold }}</strong> · Predicted: <strong>{{ ex.predicted }}</strong></p>
+      {% if ex.image_path %}<p class="sub">Image: <code>{{ ex.image_path }}</code></p>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>9. Limitations</h2>
+  <ul>
+    <li>Charts are synthetic Vega-Lite plots across 7 chart types and English analyst templates.</li>
+    <li>Heuristic difficulty weights are paired with clustered logistic regression empirical fits when variance permits.</li>
+    <li>Mock baselines establish floor and ceiling; external model findings apply only to the exact evaluated versions and dates.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Evaluation Card — ChartTruth
+
+## Headline Accuracy (95% Cluster Bootstrap CI by `spec_id`)
+
+| Model | Accuracy | 95% CI | n | Format Err | Refusal | Mean Latency (ms) | Total Cost (USD) |
+|---|---:|---|---:|---:|---:|---:|---:|
+{% for model, m in analysis.headline | dictsort -%}
+| `{{ model }}` | {{ "%.1f%%" | format(m.accuracy * 100) }} | [{{ "%.1f%%" | format(m.ci_low * 100) }}, {{ "%.1f%%" | format(m.ci_high * 100) }}] | {{ m.n }} | {{ "%.1f%%" | format(m.format_error_rate * 100) }} | {{ "%.1f%%" | format(m.refusal_rate * 100) }} | {{ m.mean_latency_ms }} | {{ "%.5f" | format(m.total_cost_usd) }} |
+{% endfor %}
+
+## Controls & Robustness Summary
+
+{% if analysis.controls.blind -%}
+### Blind Control (No Image)
+{% for model, c in analysis.controls.blind | dictsort -%}
+- `{{ model }}`: {{ "%.1f%%" | format(c.accuracy * 100) }} (n={{ c.n }})
+{% endfor %}
+{% endif %}
+
+{% if analysis.controls.mismatched -%}
+### Mismatched-Image Control
+{% for model, c in analysis.controls.mismatched | dictsort -%}
+- `{{ model }}`: {{ "%.1f%%" | format(c.accuracy * 100) }} (confident non-refusal: {{ "%.1f%%" | format(c.confident_non_refusal_rate * 100) }}, n={{ c.n }})
+{% endfor %}
+{% endif %}
+
+## Evaluation Contract & Caveats
+
+- Prompt contract: JSON-only `{"answer": <value>, "confidence": <0-1>}`, temperature `0.0`, 1 parse-retry.
+- Mock baselines (`oracle`, `random`, `first_option`) verify pipeline ceiling and floor.
+- Results apply only to covered synthetic chart types and English templates.

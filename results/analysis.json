@@ -1,0 +1,3335 @@
+{
+  "by_chart_question": [
+    {
+      "accuracy": 0.3333,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.4444,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.4444,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.5556,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 3,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 4,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 1,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "first_option",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 0.375,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 7,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.375,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.4,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 5,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "first_option",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 0.25,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.1429,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 7,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.25,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.25,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.125,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "first_option",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "openrouter/anthropic/claude-haiku-4.5",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "openrouter/openai/gpt-4o-mini",
+      "n": 1,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 3,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 4,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 1,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "oracle",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 7,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 5,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "oracle",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 7,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 1.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "oracle",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.5556,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.2222,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.1667,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "bar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.8889,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.1667,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "gbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.1111,
+      "chart_type": "hbar",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 3,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 4,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.3333,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.6667,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 1,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 9,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "line",
+      "low_n": true,
+      "model": "random",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 0.625,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.125,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.2857,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 7,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.8,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 5,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.1429,
+      "chart_type": "mline",
+      "low_n": true,
+      "model": "random",
+      "n": 7,
+      "question_type": "TREND_MAXJUMP"
+    },
+    {
+      "accuracy": 0.625,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.25,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "LEGEND_LOOKUP"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 5,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "sbar",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "READ"
+    },
+    {
+      "accuracy": 0.75,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPARE"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "accuracy": 0.25,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "accuracy": 0.5714,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 7,
+      "question_type": "EXTREMUM"
+    },
+    {
+      "accuracy": 0.75,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "INTEGRITY_LOG"
+    },
+    {
+      "accuracy": 0.5,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 6,
+      "question_type": "INTEGRITY_TRUNC"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 4,
+      "question_type": "RANK_TOPK"
+    },
+    {
+      "accuracy": 0.0,
+      "chart_type": "scatter",
+      "low_n": true,
+      "model": "random",
+      "n": 8,
+      "question_type": "READ"
+    }
+  ],
+  "calibration": {
+    "first_option": {
+      "ece": 0.333,
+      "overconfident_wrong_rate": 0.0,
+      "reliability": [
+        {
+          "accuracy": 0.167,
+          "bin_center": 0.55,
+          "confidence": 0.5,
+          "n": 485
+        }
+      ]
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "ece": 0.031,
+      "overconfident_wrong_rate": 1.0,
+      "reliability": [
+        {
+          "accuracy": 0.8,
+          "bin_center": 0.85,
+          "confidence": 0.85,
+          "n": 5
+        },
+        {
+          "accuracy": 0.9375,
+          "bin_center": 0.95,
+          "confidence": 0.9625,
+          "n": 16
+        }
+      ]
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "ece": 0.175,
+      "overconfident_wrong_rate": 1.0,
+      "reliability": [
+        {
+          "accuracy": 0.75,
+          "bin_center": 0.95,
+          "confidence": 0.925,
+          "n": 12
+        }
+      ]
+    },
+    "oracle": {
+      "ece": 0.0,
+      "overconfident_wrong_rate": 0.0,
+      "reliability": [
+        {
+          "accuracy": 1.0,
+          "bin_center": 0.95,
+          "confidence": 1.0,
+          "n": 485
+        }
+      ]
+    },
+    "random": {
+      "ece": 0.2753,
+      "overconfident_wrong_rate": 0.0,
+      "reliability": [
+        {
+          "accuracy": 0.2247,
+          "bin_center": 0.55,
+          "confidence": 0.5,
+          "n": 485
+        }
+      ]
+    }
+  },
+  "controls": {
+    "blind": {
+      "first_option": {
+        "accuracy": 0.1875,
+        "n": 80
+      },
+      "oracle": {
+        "accuracy": 0.175,
+        "n": 80
+      },
+      "random": {
+        "accuracy": 0.2,
+        "n": 80
+      }
+    },
+    "mismatched": {
+      "first_option": {
+        "accuracy": 0.1875,
+        "confident_non_refusal_rate": 0.0,
+        "n": 80
+      },
+      "oracle": {
+        "accuracy": 0.1875,
+        "confident_non_refusal_rate": 0.0,
+        "n": 80
+      },
+      "random": {
+        "accuracy": 0.225,
+        "confident_non_refusal_rate": 0.0,
+        "n": 80
+      }
+    },
+    "paraphrase": {
+      "first_option": {
+        "n": 40,
+        "spread": 0.0,
+        "variants": {
+          "v0": 0.15,
+          "v1": 0.15,
+          "v2": 0.15
+        }
+      },
+      "oracle": {
+        "n": 40,
+        "spread": 0.0,
+        "variants": {
+          "v0": 1.0,
+          "v1": 1.0,
+          "v2": 1.0
+        }
+      },
+      "random": {
+        "n": 40,
+        "spread": 0.0,
+        "variants": {
+          "v0": 0.2,
+          "v1": 0.2,
+          "v2": 0.2
+        }
+      }
+    }
+  },
+  "decomposition": {
+    "first_option": {
+      "ARITHMETIC_ERROR": 0,
+      "CONSISTENT_CORRECT": 0,
+      "LUCKY_CORRECT": 28,
+      "PERCEPTION_ERROR": 196,
+      "parent_accuracy": 0.125,
+      "perception_reasoning_gap": -0.1078,
+      "probe_accuracy": 0.0172,
+      "reasoning_given_perception_acc": 0.0,
+      "total_decomposed": 224
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "ARITHMETIC_ERROR": 0,
+      "CONSISTENT_CORRECT": 8,
+      "LUCKY_CORRECT": 0,
+      "PERCEPTION_ERROR": 0,
+      "parent_accuracy": 1.0,
+      "perception_reasoning_gap": -0.0385,
+      "probe_accuracy": 0.9615,
+      "reasoning_given_perception_acc": 1.0,
+      "total_decomposed": 8
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "ARITHMETIC_ERROR": 1,
+      "CONSISTENT_CORRECT": 2,
+      "LUCKY_CORRECT": 1,
+      "PERCEPTION_ERROR": 2,
+      "parent_accuracy": 0.5,
+      "perception_reasoning_gap": 0.3235,
+      "probe_accuracy": 0.8235,
+      "reasoning_given_perception_acc": 0.6667,
+      "total_decomposed": 6
+    },
+    "oracle": {
+      "ARITHMETIC_ERROR": 0,
+      "CONSISTENT_CORRECT": 224,
+      "LUCKY_CORRECT": 0,
+      "PERCEPTION_ERROR": 0,
+      "parent_accuracy": 1.0,
+      "perception_reasoning_gap": 0.0,
+      "probe_accuracy": 1.0,
+      "reasoning_given_perception_acc": 1.0,
+      "total_decomposed": 224
+    },
+    "random": {
+      "ARITHMETIC_ERROR": 1,
+      "CONSISTENT_CORRECT": 0,
+      "LUCKY_CORRECT": 50,
+      "PERCEPTION_ERROR": 173,
+      "parent_accuracy": 0.2232,
+      "perception_reasoning_gap": -0.175,
+      "probe_accuracy": 0.0482,
+      "reasoning_given_perception_acc": 0.0,
+      "total_decomposed": 224
+    }
+  },
+  "difficulty_slices": {
+    "first_option": {
+      "axis_mode": {
+        "linear_zero": {
+          "accuracy": 0.2105,
+          "ci_high": 0.2447,
+          "ci_low": 0.1762,
+          "n": 228
+        },
+        "log": {
+          "accuracy": 0.2035,
+          "ci_high": 0.2407,
+          "ci_low": 0.1738,
+          "n": 113
+        },
+        "truncated": {
+          "accuracy": 0.0694,
+          "ci_high": 0.1046,
+          "ci_low": 0.0292,
+          "n": 144
+        }
+      },
+      "data_labels": {
+        "False": {
+          "accuracy": 0.187,
+          "ci_high": 0.2341,
+          "ci_low": 0.1527,
+          "n": 246
+        },
+        "True": {
+          "accuracy": 0.1464,
+          "ci_high": 0.1834,
+          "ci_low": 0.1149,
+          "n": 239
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "accuracy": 0.1667,
+          "ci_high": 0.2018,
+          "ci_low": 0.1346,
+          "n": 348
+        },
+        "45": {
+          "accuracy": 0.1679,
+          "ci_high": 0.2015,
+          "ci_low": 0.1428,
+          "n": 137
+        }
+      },
+      "legend_similarity": {
+        "distinct": {
+          "accuracy": 0.1739,
+          "ci_high": 0.2254,
+          "ci_low": 0.1233,
+          "n": 69
+        },
+        "near_gray": {
+          "accuracy": 0.1304,
+          "ci_high": 0.174,
+          "ci_low": 0.0856,
+          "n": 69
+        },
+        "none": {
+          "accuracy": 0.1771,
+          "ci_high": 0.2185,
+          "ci_low": 0.1428,
+          "n": 271
+        },
+        "similar": {
+          "accuracy": 0.1579,
+          "ci_high": 0.1975,
+          "ci_low": 0.1053,
+          "n": 76
+        }
+      },
+      "min_gap_level": {
+        "0.035": {
+          "accuracy": 0.1415,
+          "ci_high": 0.1765,
+          "ci_low": 0.1038,
+          "n": 106
+        },
+        "0.075": {
+          "accuracy": 0.1633,
+          "ci_high": 0.2128,
+          "ci_low": 0.1052,
+          "n": 98
+        },
+        "0.14": {
+          "accuracy": 0.17,
+          "ci_high": 0.255,
+          "ci_low": 0.0954,
+          "n": 100
+        },
+        "0.25": {
+          "accuracy": 0.1823,
+          "ci_high": 0.2222,
+          "ci_low": 0.1381,
+          "n": 181
+        }
+      },
+      "raster_tier": {
+        "clean": {
+          "accuracy": 0.1928,
+          "ci_high": 0.2548,
+          "ci_low": 0.1358,
+          "n": 166
+        },
+        "hard": {
+          "accuracy": 0.1667,
+          "ci_high": 0.209,
+          "ci_low": 0.1223,
+          "n": 162
+        },
+        "mild": {
+          "accuracy": 0.1401,
+          "ci_high": 0.1905,
+          "ci_low": 0.1069,
+          "n": 157
+        }
+      }
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "axis_mode": {
+        "linear_zero": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 15
+        },
+        "log": {
+          "accuracy": 0.0,
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "n": 1
+        },
+        "truncated": {
+          "accuracy": 0.6667,
+          "ci_high": 0.75,
+          "ci_low": 0.5,
+          "n": 6
+        }
+      },
+      "data_labels": {
+        "False": {
+          "accuracy": 0.9091,
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "n": 11
+        },
+        "True": {
+          "accuracy": 0.8182,
+          "ci_high": 0.9458,
+          "ci_low": 0.25,
+          "n": 11
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "accuracy": 0.8824,
+          "ci_high": 1.0,
+          "ci_low": 0.3333,
+          "n": 17
+        },
+        "45": {
+          "accuracy": 0.8,
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "n": 5
+        }
+      },
+      "legend_similarity": {
+        "distinct": {
+          "accuracy": 0.0,
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "n": 1
+        },
+        "none": {
+          "accuracy": 0.9375,
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "n": 16
+        },
+        "similar": {
+          "accuracy": 0.8,
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "n": 5
+        }
+      },
+      "min_gap_level": {
+        "0.035": {
+          "accuracy": 0.8889,
+          "ci_high": 1.0,
+          "ci_low": 0.0,
+          "n": 9
+        },
+        "0.075": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 4
+        },
+        "0.14": {
+          "accuracy": 0.5,
+          "ci_high": 0.5,
+          "ci_low": 0.5,
+          "n": 2
+        },
+        "0.25": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 7
+        }
+      },
+      "raster_tier": {
+        "clean": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 7
+        },
+        "hard": {
+          "accuracy": 0.6,
+          "ci_high": 0.75,
+          "ci_low": 0.0,
+          "n": 5
+        },
+        "mild": {
+          "accuracy": 0.9,
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "n": 10
+        }
+      }
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "axis_mode": {
+        "linear_zero": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 12
+        }
+      },
+      "data_labels": {
+        "False": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 8
+        },
+        "True": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 4
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 12
+        }
+      },
+      "legend_similarity": {
+        "none": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 12
+        }
+      },
+      "min_gap_level": {
+        "0.035": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 4
+        },
+        "0.25": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 8
+        }
+      },
+      "raster_tier": {
+        "clean": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 8
+        },
+        "mild": {
+          "accuracy": 0.75,
+          "ci_high": 0.75,
+          "ci_low": 0.75,
+          "n": 4
+        }
+      }
+    },
+    "oracle": {
+      "axis_mode": {
+        "linear_zero": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 228
+        },
+        "log": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 113
+        },
+        "truncated": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 144
+        }
+      },
+      "data_labels": {
+        "False": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 246
+        },
+        "True": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 239
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 348
+        },
+        "45": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 137
+        }
+      },
+      "legend_similarity": {
+        "distinct": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 69
+        },
+        "near_gray": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 69
+        },
+        "none": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 271
+        },
+        "similar": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 76
+        }
+      },
+      "min_gap_level": {
+        "0.035": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 106
+        },
+        "0.075": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 98
+        },
+        "0.14": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 100
+        },
+        "0.25": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 181
+        }
+      },
+      "raster_tier": {
+        "clean": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 166
+        },
+        "hard": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 162
+        },
+        "mild": {
+          "accuracy": 1.0,
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "n": 157
+        }
+      }
+    },
+    "random": {
+      "axis_mode": {
+        "linear_zero": {
+          "accuracy": 0.2412,
+          "ci_high": 0.2803,
+          "ci_low": 0.2018,
+          "n": 228
+        },
+        "log": {
+          "accuracy": 0.177,
+          "ci_high": 0.2308,
+          "ci_low": 0.1148,
+          "n": 113
+        },
+        "truncated": {
+          "accuracy": 0.2361,
+          "ci_high": 0.3173,
+          "ci_low": 0.1654,
+          "n": 144
+        }
+      },
+      "data_labels": {
+        "False": {
+          "accuracy": 0.2114,
+          "ci_high": 0.249,
+          "ci_low": 0.1598,
+          "n": 246
+        },
+        "True": {
+          "accuracy": 0.2385,
+          "ci_high": 0.2804,
+          "ci_low": 0.2,
+          "n": 239
+        }
+      },
+      "label_rotation": {
+        "0": {
+          "accuracy": 0.2241,
+          "ci_high": 0.263,
+          "ci_low": 0.188,
+          "n": 348
+        },
+        "45": {
+          "accuracy": 0.2263,
+          "ci_high": 0.2806,
+          "ci_low": 0.1729,
+          "n": 137
+        }
+      },
+      "legend_similarity": {
+        "distinct": {
+          "accuracy": 0.2464,
+          "ci_high": 0.3056,
+          "ci_low": 0.1911,
+          "n": 69
+        },
+        "near_gray": {
+          "accuracy": 0.2609,
+          "ci_high": 0.3153,
+          "ci_low": 0.2,
+          "n": 69
+        },
+        "none": {
+          "accuracy": 0.2251,
+          "ci_high": 0.269,
+          "ci_low": 0.1808,
+          "n": 271
+        },
+        "similar": {
+          "accuracy": 0.1711,
+          "ci_high": 0.2603,
+          "ci_low": 0.0821,
+          "n": 76
+        }
+      },
+      "min_gap_level": {
+        "0.035": {
+          "accuracy": 0.2075,
+          "ci_high": 0.2523,
+          "ci_low": 0.1495,
+          "n": 106
+        },
+        "0.075": {
+          "accuracy": 0.2245,
+          "ci_high": 0.2737,
+          "ci_low": 0.1747,
+          "n": 98
+        },
+        "0.14": {
+          "accuracy": 0.18,
+          "ci_high": 0.2404,
+          "ci_low": 0.1157,
+          "n": 100
+        },
+        "0.25": {
+          "accuracy": 0.2597,
+          "ci_high": 0.3226,
+          "ci_low": 0.2065,
+          "n": 181
+        }
+      },
+      "raster_tier": {
+        "clean": {
+          "accuracy": 0.241,
+          "ci_high": 0.3077,
+          "ci_low": 0.1778,
+          "n": 166
+        },
+        "hard": {
+          "accuracy": 0.2407,
+          "ci_high": 0.2781,
+          "ci_low": 0.1977,
+          "n": 162
+        },
+        "mild": {
+          "accuracy": 0.1911,
+          "ci_high": 0.25,
+          "ci_low": 0.1409,
+          "n": 157
+        }
+      }
+    }
+  },
+  "empirical_difficulty": {
+    "first_option": {
+      "coefficients": {
+        "inv_gap": {
+          "coef": -0.0047,
+          "p_value": 0.4881,
+          "se": 0.0068
+        },
+        "is_degraded": {
+          "coef": -0.2948,
+          "p_value": 0.1089,
+          "se": 0.1839
+        },
+        "is_log": {
+          "coef": -0.0258,
+          "p_value": 0.871,
+          "se": 0.159
+        },
+        "is_truncated": {
+          "coef": -1.2806,
+          "p_value": 0.0,
+          "se": 0.3035
+        },
+        "n_items_z": {
+          "coef": 0.0203,
+          "p_value": 0.8111,
+          "se": 0.085
+        },
+        "no_labels": {
+          "coef": 0.3126,
+          "p_value": 0.0581,
+          "se": 0.165
+        }
+      },
+      "n": 485,
+      "status": "ok"
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "coefficients": {},
+      "status": "skipped_degenerate_variance"
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "coefficients": {},
+      "status": "skipped_degenerate_variance"
+    },
+    "oracle": {
+      "coefficients": {},
+      "status": "skipped_degenerate_variance"
+    },
+    "random": {
+      "coefficients": {
+        "inv_gap": {
+          "coef": -0.0058,
+          "p_value": 0.5292,
+          "se": 0.0092
+        },
+        "is_degraded": {
+          "coef": -0.133,
+          "p_value": 0.4824,
+          "se": 0.1893
+        },
+        "is_log": {
+          "coef": -0.3529,
+          "p_value": 0.1145,
+          "se": 0.2236
+        },
+        "is_truncated": {
+          "coef": -0.0074,
+          "p_value": 0.9742,
+          "se": 0.2305
+        },
+        "n_items_z": {
+          "coef": -0.1266,
+          "p_value": 0.1179,
+          "se": 0.081
+        },
+        "no_labels": {
+          "coef": -0.1808,
+          "p_value": 0.3116,
+          "se": 0.1787
+        }
+      },
+      "n": 485,
+      "status": "ok"
+    }
+  },
+  "failure_gallery": [
+    {
+      "chart_type": "bar",
+      "failure_mode": "HALLUCINATED_VALUE",
+      "gold": "192.7",
+      "image_path": "images/84e6258767fbaa0e.png",
+      "item_id": "d601cff588bc1f4f",
+      "model": "random",
+      "predicted": "135.4",
+      "question": "In \"Quarterly Revenue by Region\", what is the Revenue (USD M) for France?",
+      "question_type": "READ"
+    },
+    {
+      "chart_type": "bar",
+      "failure_mode": "NEIGHBOR_CONFUSION",
+      "gold": "France",
+      "image_path": "images/84e6258767fbaa0e.png",
+      "item_id": "f5274394b3d48389",
+      "model": "random",
+      "predicted": "DACH",
+      "question": "Looking at \"Quarterly Revenue by Region\", which region reaches the maximum Revenue (USD M)?",
+      "question_type": "EXTREMUM"
+    },
+    {
+      "chart_type": "bar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "67.7",
+      "image_path": "images/84e6258767fbaa0e.png",
+      "item_id": "dac05f65d8678c55",
+      "model": "random",
+      "predicted": "159.6",
+      "question": "In \"Quarterly Revenue by Region\", how many USD M separate Mexico and DACH?",
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "chart_type": "bar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "2",
+      "image_path": "images/84e6258767fbaa0e.png",
+      "item_id": "2a94f7f5eb548753",
+      "model": "random",
+      "predicted": "0",
+      "question": "In \"Quarterly Revenue by Region\", how many categories exceed the dashed red reference line (110.8)?",
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "chart_type": "bar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "1.7937",
+      "image_path": "images/84e6258767fbaa0e.png",
+      "item_id": "1c045bad2a42c3a5",
+      "model": "random",
+      "predicted": "189.5",
+      "question": "What is the ratio of DACH to Mexico for Revenue (USD M) in \"Quarterly Revenue by Region\"?",
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "HALLUCINATED_VALUE",
+      "gold": "41.9",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "a7544ea8c62c39bc",
+      "model": "random",
+      "predicted": "108.5",
+      "question": "In \"Defect Rate by Manufacturing Plant\", what is the Defects per 1k Units for Austin?",
+      "question_type": "READ"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "NEIGHBOR_CONFUSION",
+      "gold": "Monterrey",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "bf9aea659d530620",
+      "model": "random",
+      "predicted": "Turin",
+      "question": "In \"Defect Rate by Manufacturing Plant\", which plant has the highest Defects per 1k Units?",
+      "question_type": "EXTREMUM"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "False",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "47f23ae3e37ca313",
+      "model": "random",
+      "predicted": "True",
+      "question": "Comparing Chennai-B and Leipzig in \"Defect Rate by Manufacturing Plant\", is Chennai-B greater than Leipzig?",
+      "question_type": "COMPARE"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "11.6",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "2db690ad241d33d4",
+      "model": "random",
+      "predicted": "130.3",
+      "question": "In \"Defect Rate by Manufacturing Plant\", how many per 1k separate Chennai-B and Leipzig?",
+      "question_type": "COMPUTE_DIFF"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "3",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "75ff16c7255a3c31",
+      "model": "random",
+      "predicted": "1",
+      "question": "In \"Defect Rate by Manufacturing Plant\", how many categories exceed the dashed red reference line (24.95)?",
+      "question_type": "COUNT_THRESH"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "PERCEPTION_ERROR",
+      "gold": "5.6833",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "bb46bec3ca2a08c6",
+      "model": "random",
+      "predicted": "138.5",
+      "question": "In \"Defect Rate by Manufacturing Plant\", Gdansk is how many times Chennai-B in Defects per 1k Units?",
+      "question_type": "COMPUTE_RATIO"
+    },
+    {
+      "chart_type": "hbar",
+      "failure_mode": "OTHER",
+      "gold": "['Monterrey', 'Austin', 'Gdansk']",
+      "image_path": "images/fa538262ebef2657.jpg",
+      "item_id": "3eb745bcbfb0d978",
+      "model": "random",
+      "predicted": "['Turin', 'Monterrey', 'Austin']",
+      "question": "Rank the 3 highest plant entries in \"Defect Rate by Manufacturing Plant\" (Defects per 1k Units), highest first.",
+      "question_type": "RANK_TOPK"
+    }
+  ],
+  "figures": {
+    "calibration": "fig_calibration.png",
+    "controls": "fig_controls.png",
+    "difficulty": "fig_accuracy_difficulty.png",
+    "heatmap": "fig_heatmap.png",
+    "taxonomy": "fig_taxonomy.png"
+  },
+  "headline": {
+    "first_option": {
+      "accuracy": 0.167,
+      "ci_high": 0.1945,
+      "ci_low": 0.139,
+      "format_error_rate": 0.0,
+      "mean_latency_ms": 0.1,
+      "n": 485,
+      "refusal_rate": 0.0,
+      "total_cost_usd": 0.0,
+      "total_tokens": 0
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "accuracy": 0.8636,
+      "ci_high": 0.9697,
+      "ci_low": 0.5553,
+      "format_error_rate": 0.0455,
+      "mean_latency_ms": 5389.38,
+      "n": 22,
+      "refusal_rate": 0.0,
+      "total_cost_usd": 0.03498,
+      "total_tokens": 30953
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "accuracy": 0.75,
+      "ci_high": 0.75,
+      "ci_low": 0.75,
+      "format_error_rate": 0.0,
+      "mean_latency_ms": 1571.27,
+      "n": 12,
+      "refusal_rate": 0.0,
+      "total_cost_usd": 0.06184,
+      "total_tokens": 443111
+    },
+    "oracle": {
+      "accuracy": 1.0,
+      "ci_high": 1.0,
+      "ci_low": 1.0,
+      "format_error_rate": 0.0,
+      "mean_latency_ms": 0.1,
+      "n": 485,
+      "refusal_rate": 0.0,
+      "total_cost_usd": 0.0,
+      "total_tokens": 0
+    },
+    "random": {
+      "accuracy": 0.2247,
+      "ci_high": 0.2573,
+      "ci_low": 0.198,
+      "format_error_rate": 0.0,
+      "mean_latency_ms": 0.1,
+      "n": 485,
+      "refusal_rate": 0.0,
+      "total_cost_usd": 0.0,
+      "total_tokens": 0
+    }
+  },
+  "integrity": {
+    "first_option": {
+      "integrity_log_acc": 0.3256,
+      "integrity_log_n": 43,
+      "integrity_trunc_acc": 0.6087,
+      "integrity_trunc_n": 46,
+      "read_trunc_acc": 0.0,
+      "read_zero_acc": 0.1071
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "integrity_log_acc": 1.0,
+      "integrity_log_n": 1,
+      "integrity_trunc_acc": 1.0,
+      "integrity_trunc_n": 2,
+      "read_trunc_acc": 1.0,
+      "read_zero_acc": 1.0
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "integrity_log_acc": 1.0,
+      "integrity_log_n": 1,
+      "integrity_trunc_acc": 1.0,
+      "integrity_trunc_n": 1,
+      "read_trunc_acc": null,
+      "read_zero_acc": 1.0
+    },
+    "oracle": {
+      "integrity_log_acc": 1.0,
+      "integrity_log_n": 43,
+      "integrity_trunc_acc": 1.0,
+      "integrity_trunc_n": 46,
+      "read_trunc_acc": 1.0,
+      "read_zero_acc": 1.0
+    },
+    "random": {
+      "integrity_log_acc": 0.5116,
+      "integrity_log_n": 43,
+      "integrity_trunc_acc": 0.5652,
+      "integrity_trunc_n": 46,
+      "read_trunc_acc": 0.0,
+      "read_zero_acc": 0.0357
+    }
+  },
+  "manifest": {
+    "config_hash": "fdd5bf4f89a76b54",
+    "coverage": {
+      "axis": {
+        "linear_zero": 28,
+        "log": 14,
+        "truncated": 18
+      },
+      "chart_type": {
+        "bar": 9,
+        "gbar": 9,
+        "hbar": 9,
+        "line": 9,
+        "mline": 8,
+        "sbar": 8,
+        "scatter": 8
+      },
+      "data_labels": {
+        "False": 30,
+        "True": 30
+      },
+      "distractors": {
+        "0": 20,
+        "1": 20,
+        "3": 20
+      },
+      "gridlines": {
+        "False": 30,
+        "True": 30
+      },
+      "label_rotation": {
+        "0": 43,
+        "45": 17
+      },
+      "legend_similarity": {
+        "distinct": 8,
+        "near_gray": 8,
+        "none": 35,
+        "similar": 9
+      },
+      "min_gap": {
+        "0.035": 12,
+        "0.075": 12,
+        "0.14": 12,
+        "0.25": 24
+      },
+      "n_items_band": {
+        "13-18": 9,
+        "3-5": 17,
+        "6-8": 17,
+        "9-10": 17
+      },
+      "raster_tier": {
+        "clean": 20,
+        "hard": 20,
+        "mild": 20
+      }
+    },
+    "items_sha256": "6b62860aca572a962e481a3ae5c50bd1f7b2e2e96c64430f8b51a69a9d899f00",
+    "max_raster_consistency_px": 0.5,
+    "max_svg_err_frac": 0.004199,
+    "mean_svg_err_frac": 0.001825,
+    "question_type_counts": {
+      "COMPARE": 60,
+      "COMPUTE_DIFF": 60,
+      "COMPUTE_RATIO": 60,
+      "COUNT_THRESH": 44,
+      "EXTREMUM": 46,
+      "INTEGRITY_LOG": 43,
+      "INTEGRITY_TRUNC": 46,
+      "LEGEND_LOOKUP": 25,
+      "RANK_TOPK": 27,
+      "READ": 120,
+      "READ_PROBE": 581,
+      "TREND_MAXJUMP": 14
+    },
+    "rejected_events": 0,
+    "rejects_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "requested_charts": 60,
+    "role_counts": {
+      "main": 485,
+      "metamorphic": 60,
+      "probe": 581
+    },
+    "schema_version": "2.0",
+    "seed": 2026,
+    "split": "dev",
+    "svg_bundle_sha256": "fc3c0112e552f2a2d87e6f31bdbb2360fb82fac19ac5ef40c9f3ca29e6890838",
+    "total_items": 1126,
+    "verified_charts": 60
+  },
+  "metamorphic": {
+    "first_option": {
+      "by_relation": {
+        "FONT_RESIZE": {
+          "consistency": 1.0,
+          "n": 12
+        },
+        "RECOLOR": {
+          "consistency": 1.0,
+          "n": 23
+        },
+        "REORDER": {
+          "consistency": 1.0,
+          "n": 12
+        },
+        "SCALE_VALUES": {
+          "consistency": 0.0,
+          "n": 10
+        },
+        "SWAP_ORIENTATION": {
+          "consistency": 1.0,
+          "n": 3
+        }
+      },
+      "n": 60,
+      "overall_consistency": 0.8333
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "by_relation": {},
+      "n": 0,
+      "overall_consistency": 0.0
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "by_relation": {},
+      "n": 0,
+      "overall_consistency": 0.0
+    },
+    "oracle": {
+      "by_relation": {
+        "FONT_RESIZE": {
+          "consistency": 1.0,
+          "n": 12
+        },
+        "RECOLOR": {
+          "consistency": 1.0,
+          "n": 23
+        },
+        "REORDER": {
+          "consistency": 1.0,
+          "n": 12
+        },
+        "SCALE_VALUES": {
+          "consistency": 1.0,
+          "n": 10
+        },
+        "SWAP_ORIENTATION": {
+          "consistency": 1.0,
+          "n": 3
+        }
+      },
+      "n": 60,
+      "overall_consistency": 1.0
+    },
+    "random": {
+      "by_relation": {
+        "FONT_RESIZE": {
+          "consistency": 0.0,
+          "n": 12
+        },
+        "RECOLOR": {
+          "consistency": 0.0,
+          "n": 23
+        },
+        "REORDER": {
+          "consistency": 0.0,
+          "n": 12
+        },
+        "SCALE_VALUES": {
+          "consistency": 0.0,
+          "n": 10
+        },
+        "SWAP_ORIENTATION": {
+          "consistency": 0.0,
+          "n": 3
+        }
+      },
+      "n": 60,
+      "overall_consistency": 0.0
+    }
+  },
+  "strengths": {
+    "first_option": [],
+    "openrouter/anthropic/claude-haiku-4.5": [
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 15,
+        "slice": "axis_mode=linear_zero"
+      },
+      {
+        "accuracy": 0.9,
+        "ci_high": 1.0,
+        "ci_low": 0.5,
+        "n": 10,
+        "slice": "raster_tier=mild"
+      },
+      {
+        "accuracy": 0.9091,
+        "ci_high": 1.0,
+        "ci_low": 0.75,
+        "n": 11,
+        "slice": "data_labels=False"
+      }
+    ],
+    "openrouter/openai/gpt-4o-mini": [],
+    "oracle": [
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 73,
+        "slice": "chart_type=bar"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 78,
+        "slice": "chart_type=gbar"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 67,
+        "slice": "chart_type=hbar"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 66,
+        "slice": "chart_type=line"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 77,
+        "slice": "chart_type=mline"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 59,
+        "slice": "chart_type=sbar"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 65,
+        "slice": "chart_type=scatter"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 60,
+        "slice": "question_type=COMPARE"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 60,
+        "slice": "question_type=COMPUTE_DIFF"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 60,
+        "slice": "question_type=COMPUTE_RATIO"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 44,
+        "slice": "question_type=COUNT_THRESH"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 46,
+        "slice": "question_type=EXTREMUM"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 43,
+        "slice": "question_type=INTEGRITY_LOG"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 46,
+        "slice": "question_type=INTEGRITY_TRUNC"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 25,
+        "slice": "question_type=LEGEND_LOOKUP"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 27,
+        "slice": "question_type=RANK_TOPK"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 60,
+        "slice": "question_type=READ"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 14,
+        "slice": "question_type=TREND_MAXJUMP"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 228,
+        "slice": "axis_mode=linear_zero"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 113,
+        "slice": "axis_mode=log"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 144,
+        "slice": "axis_mode=truncated"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 166,
+        "slice": "raster_tier=clean"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 162,
+        "slice": "raster_tier=hard"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 157,
+        "slice": "raster_tier=mild"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 246,
+        "slice": "data_labels=False"
+      },
+      {
+        "accuracy": 1.0,
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "n": 239,
+        "slice": "data_labels=True"
+      }
+    ],
+    "random": []
+  },
+  "taxonomy": {
+    "first_option": {
+      "CORRECT": 81,
+      "HALLUCINATED_VALUE": 44,
+      "LEGEND_SWAP": 20,
+      "NEIGHBOR_CONFUSION": 40,
+      "OFF_BY_ONE_CATEGORY": 13,
+      "OTHER": 55,
+      "PERCEPTION_ERROR": 196,
+      "ROUNDING_ONLY": 1,
+      "SCALE_MISREAD": 1,
+      "TRUNCATION_IGNORED": 34
+    },
+    "openrouter/anthropic/claude-haiku-4.5": {
+      "CORRECT": 19,
+      "FORMAT_ERROR": 1,
+      "HALLUCINATED_VALUE": 1,
+      "OTHER": 1
+    },
+    "openrouter/openai/gpt-4o-mini": {
+      "ARITHMETIC_ERROR": 1,
+      "CORRECT": 9,
+      "PERCEPTION_ERROR": 2
+    },
+    "oracle": {
+      "CORRECT": 485
+    },
+    "random": {
+      "ARITHMETIC_ERROR": 1,
+      "CORRECT": 109,
+      "HALLUCINATED_VALUE": 48,
+      "LEGEND_SWAP": 21,
+      "NEIGHBOR_CONFUSION": 32,
+      "OFF_BY_ONE_CATEGORY": 18,
+      "OTHER": 59,
+      "PERCEPTION_ERROR": 173,
+      "ROUNDING_ONLY": 2,
+      "SCALE_MISREAD": 3,
+      "TRUNCATION_IGNORED": 19
+    }
+  }
+}

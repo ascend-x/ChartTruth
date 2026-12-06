@@ -1,0 +1,16 @@
+mocks:
+  - oracle
+  - random
+  - first_option
+
+models:
+  - id: openrouter/openai/gpt-4o-mini
+    enabled: false
+    max_concurrency: 6
+    temperature: 0.0
+    max_tokens: 256
+  - id: openrouter/anthropic/claude-haiku-4.5
+    enabled: false
+    max_concurrency: 6
+    temperature: 0.0
+    max_tokens: 256

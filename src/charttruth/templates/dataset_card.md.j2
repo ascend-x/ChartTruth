@@ -1,0 +1,32 @@
+# Dataset Card — ChartTruth ({{ manifest.split }})
+
+- **Schema Version:** {{ manifest.schema_version }}
+- **Seed / Config Hash:** `{{ manifest.seed }}` / `{{ manifest.config_hash }}`
+- **Verified Charts:** {{ manifest.verified_charts }} / {{ manifest.requested_charts }}
+- **Total Items:** {{ manifest.total_items }}
+- **Role Breakdown:** `{{ manifest.role_counts }}`
+- **Rejected Events:** {{ manifest.rejected_events }}
+- **Mean SVG Geometry Error:** {{ manifest.mean_svg_err_frac }}
+- **Max SVG Geometry Error:** {{ manifest.max_svg_err_frac }}
+- **Max Raster Consistency Error:** {{ manifest.max_raster_consistency_px }} px
+- **Items SHA-256:** `{{ manifest.items_sha256 }}`
+- **SVG Bundle SHA-256:** `{{ manifest.svg_bundle_sha256 }}`
+
+## Stratified Coverage
+
+```json
+{{ manifest.coverage | tojson(indent=2) }}
+```
+
+## Generation & Verification Process
+
+1. Stratified sampling over chart types, item counts, minimum relative gaps, axis modes (`linear_zero`, `truncated`, `log`), gridlines, data labels, label rotation, legend similarity, distractors, and raster tiers.
+2. Deterministic rendering via Vega-Lite (`vl-convert-python`) with process-global clip ID normalization.
+3. Semantic `aria-*` and `role` attributes stripped before SVG geometry calibration (`R² >= 0.999`) and mark recovery (`max_err <= 0.5%`).
+4. Clean PNG `@2x` checked against SVG geometry by pixel segmentation (`<= 1.5 px`), then degraded by tier.
+5. Every question recomputed from verifier-measured geometry (dual-path truth).
+
+## Intended Use & Limitations
+
+- Synthetic business charts for diagnosing multimodal chart-reasoning strengths and failure modes.
+- Not real financial data; numeric tolerances reflect pixel and tick-step resolution.

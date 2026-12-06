@@ -1,0 +1,245 @@
+{
+  "properties": {
+    "answer_type": {
+      "title": "Answer Type",
+      "type": "string"
+    },
+    "axis_mode": {
+      "default": "linear_zero",
+      "title": "Axis Mode",
+      "type": "string"
+    },
+    "blind": {
+      "default": false,
+      "title": "Blind",
+      "type": "boolean"
+    },
+    "chart_type": {
+      "title": "Chart Type",
+      "type": "string"
+    },
+    "completion_tokens": {
+      "default": 0,
+      "title": "Completion Tokens",
+      "type": "integer"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "control_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Control Type"
+    },
+    "correct": {
+      "default": false,
+      "title": "Correct",
+      "type": "boolean"
+    },
+    "cost_usd": {
+      "default": 0.0,
+      "title": "Cost Usd",
+      "type": "number"
+    },
+    "data_labels": {
+      "default": false,
+      "title": "Data Labels",
+      "type": "boolean"
+    },
+    "difficulty_score": {
+      "default": 0.0,
+      "title": "Difficulty Score",
+      "type": "number"
+    },
+    "distractors": {
+      "default": 0,
+      "title": "Distractors",
+      "type": "integer"
+    },
+    "failure_mode": {
+      "default": "",
+      "title": "Failure Mode",
+      "type": "string"
+    },
+    "format_error": {
+      "default": false,
+      "title": "Format Error",
+      "type": "boolean"
+    },
+    "gold": {
+      "title": "Gold"
+    },
+    "group_id": {
+      "title": "Group Id",
+      "type": "string"
+    },
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "label_rotation": {
+      "default": 0,
+      "title": "Label Rotation",
+      "type": "integer"
+    },
+    "latency_ms": {
+      "default": 0.0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "lcs_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lcs Score"
+    },
+    "legend_similarity": {
+      "default": "none",
+      "title": "Legend Similarity",
+      "type": "string"
+    },
+    "metamorphic_relation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metamorphic Relation"
+    },
+    "min_gap_level": {
+      "default": 0.0,
+      "title": "Min Gap Level",
+      "type": "number"
+    },
+    "mismatched": {
+      "default": false,
+      "title": "Mismatched",
+      "type": "boolean"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "n_items": {
+      "default": 0,
+      "title": "N Items",
+      "type": "integer"
+    },
+    "operand_role": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operand Role"
+    },
+    "parent_item_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Item Id"
+    },
+    "parsed_answer": {
+      "default": null,
+      "title": "Parsed Answer"
+    },
+    "prompt_tokens": {
+      "default": 0,
+      "title": "Prompt Tokens",
+      "type": "integer"
+    },
+    "prompt_variant": {
+      "default": 0,
+      "title": "Prompt Variant",
+      "type": "integer"
+    },
+    "question_type": {
+      "title": "Question Type",
+      "type": "string"
+    },
+    "raster_tier": {
+      "default": "clean",
+      "title": "Raster Tier",
+      "type": "string"
+    },
+    "raw_response": {
+      "default": "",
+      "title": "Raw Response",
+      "type": "string"
+    },
+    "refusal": {
+      "default": false,
+      "title": "Refusal",
+      "type": "boolean"
+    },
+    "rel_err": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rel Err"
+    },
+    "role": {
+      "default": "main",
+      "title": "Role",
+      "type": "string"
+    },
+    "spec_id": {
+      "title": "Spec Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "model",
+    "item_id",
+    "group_id",
+    "spec_id",
+    "chart_type",
+    "question_type",
+    "answer_type",
+    "gold"
+  ],
+  "title": "EvalResult",
+  "type": "object"
+}

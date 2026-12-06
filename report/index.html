@@ -1,0 +1,2500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChartTruth v2 — Diagnostic Evaluation Report</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #dbe3ef; --ink: #0f172a; --muted: #475569; --accent: #2563eb; --good: #16a34a; --warn: #d97706; --bad: #dc2626; }
+    body { font-family: "DejaVu Sans", system-ui, -apple-system, sans-serif; margin: 32px auto; max-width: 1160px; padding: 0 20px; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 14px; margin-bottom: 24px; }
+    h1 { margin: 0 0 6px 0; font-size: 28px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-size: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 16px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+    .metric { font-size: 32px; font-weight: 700; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); margin: 12px 0; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .fig { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; }
+    .fig img { max-width: 100%; height: auto; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .gallery img { max-width: 100%; border: 1px solid var(--border); border-radius: 6px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e2e8f0; }
+    .badge-bad { background: #fee2e2; color: #991b1b; }
+    .badge-good { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ChartTruth v2 — Verified Chart-Reasoning Report</h1>
+    <p class="sub">All metrics below are computed deterministically from <code>results/results.parquet</code> and <code>results/analysis.json</code>.</p>
+  </header>
+
+  <h2>1. Headline Accuracy &amp; Costs</h2>
+  <div class="grid">
+    
+    <div class="card">
+      <div class="sub"><strong>first_option</strong> (n=485)</div>
+      <div class="metric">16.7%</div>
+      <div class="sub">95% Cluster CI: [13.9%, 19.4%]</div>
+      <div class="sub">Format err: 0.0% · Refusal: 0.0%</div>
+      <div class="sub">Latency: 0.1 ms · Cost: $0.00000</div>
+    </div>
+    
+    <div class="card">
+      <div class="sub"><strong>openrouter/anthropic/claude-haiku-4.5</strong> (n=22)</div>
+      <div class="metric">86.4%</div>
+      <div class="sub">95% Cluster CI: [55.5%, 97.0%]</div>
+      <div class="sub">Format err: 4.5% · Refusal: 0.0%</div>
+      <div class="sub">Latency: 5389.38 ms · Cost: $0.03498</div>
+    </div>
+    
+    <div class="card">
+      <div class="sub"><strong>openrouter/openai/gpt-4o-mini</strong> (n=12)</div>
+      <div class="metric">75.0%</div>
+      <div class="sub">95% Cluster CI: [75.0%, 75.0%]</div>
+      <div class="sub">Format err: 0.0% · Refusal: 0.0%</div>
+      <div class="sub">Latency: 1571.27 ms · Cost: $0.06184</div>
+    </div>
+    
+    <div class="card">
+      <div class="sub"><strong>oracle</strong> (n=485)</div>
+      <div class="metric">100.0%</div>
+      <div class="sub">95% Cluster CI: [100.0%, 100.0%]</div>
+      <div class="sub">Format err: 0.0% · Refusal: 0.0%</div>
+      <div class="sub">Latency: 0.1 ms · Cost: $0.00000</div>
+    </div>
+    
+    <div class="card">
+      <div class="sub"><strong>random</strong> (n=485)</div>
+      <div class="metric">22.5%</div>
+      <div class="sub">95% Cluster CI: [19.8%, 25.7%]</div>
+      <div class="sub">Format err: 0.0% · Refusal: 0.0%</div>
+      <div class="sub">Latency: 0.1 ms · Cost: $0.00000</div>
+    </div>
+    
+  </div>
+
+  
+  <div class="fig">
+    <img src="fig_accuracy_difficulty.png" alt="Accuracy vs Difficulty">
+  </div>
+  
+
+  <h2>2. Model Strengths (&ge;90% Accuracy, n&ge;10)</h2>
+  <table>
+    <tr><th>Model</th><th>Condition Slice</th><th>Accuracy</th><th>95% CI</th><th>n</th></tr>
+    
+      
+    
+      
+      <tr>
+        <td>openrouter/anthropic/claude-haiku-4.5</td>
+        <td><code>axis_mode=linear_zero</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>15</td>
+      </tr>
+      
+      <tr>
+        <td>openrouter/anthropic/claude-haiku-4.5</td>
+        <td><code>raster_tier=mild</code></td>
+        <td><span class="badge badge-good">90.0%</span></td>
+        <td>[50.0%, 100.0%]</td>
+        <td>10</td>
+      </tr>
+      
+      <tr>
+        <td>openrouter/anthropic/claude-haiku-4.5</td>
+        <td><code>data_labels=False</code></td>
+        <td><span class="badge badge-good">90.9%</span></td>
+        <td>[75.0%, 100.0%]</td>
+        <td>11</td>
+      </tr>
+      
+    
+      
+    
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=bar</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>73</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=gbar</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>78</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=hbar</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>67</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=line</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>66</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=mline</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>77</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=sbar</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>59</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>chart_type=scatter</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>65</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=COMPARE</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>60</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=COMPUTE_DIFF</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>60</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=COMPUTE_RATIO</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>60</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=COUNT_THRESH</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>44</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=EXTREMUM</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>46</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=INTEGRITY_LOG</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>43</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=INTEGRITY_TRUNC</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>46</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=LEGEND_LOOKUP</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>25</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=RANK_TOPK</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>27</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=READ</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>60</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>question_type=TREND_MAXJUMP</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>14</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>axis_mode=linear_zero</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>228</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>axis_mode=log</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>113</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>axis_mode=truncated</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>144</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>raster_tier=clean</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>166</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>raster_tier=hard</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>162</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>raster_tier=mild</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>157</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>data_labels=False</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>246</td>
+      </tr>
+      
+      <tr>
+        <td>oracle</td>
+        <td><code>data_labels=True</code></td>
+        <td><span class="badge badge-good">100.0%</span></td>
+        <td>[100.0%, 100.0%]</td>
+        <td>239</td>
+      </tr>
+      
+    
+      
+    
+  </table>
+
+  <h2>3. Chart Type &times; Question Type Breakdown</h2>
+  
+  <div class="fig"><img src="fig_heatmap.png" alt="Chart x Question Heatmap"></div>
+  
+  <table>
+    <tr><th>Model</th><th>Chart Type</th><th>Question Type</th><th>Accuracy</th><th>n</th></tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>COMPARE</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>EXTREMUM</td>
+      <td>44.4% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>bar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>COMPARE</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>gbar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>COMPARE</td>
+      <td>44.4% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>hbar</td>
+      <td>READ</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>COMPARE</td>
+      <td>55.6% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>3</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>INTEGRITY_LOG</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>READ</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>line</td>
+      <td>TREND_MAXJUMP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>COMPARE</td>
+      <td>37.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>EXTREMUM</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>INTEGRITY_LOG</td>
+      <td>37.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>40.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>mline</td>
+      <td>TREND_MAXJUMP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>COMPARE</td>
+      <td>25.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>sbar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>COMPARE</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>EXTREMUM</td>
+      <td>14.3% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>INTEGRITY_LOG</td>
+      <td>25.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>RANK_TOPK</td>
+      <td>25.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>scatter</td>
+      <td>READ</td>
+      <td>12.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>bar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>gbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>gbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>gbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>gbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>hbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>line</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>line</td>
+      <td>TREND_MAXJUMP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>mline</td>
+      <td>COMPARE</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>sbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>bar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>hbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>hbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>hbar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>hbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>bar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>gbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>hbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>3</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>line</td>
+      <td>TREND_MAXJUMP</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>mline</td>
+      <td>TREND_MAXJUMP</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>sbar</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>COMPARE</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>COMPUTE_DIFF</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>COMPUTE_RATIO</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>COUNT_THRESH</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>EXTREMUM</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>INTEGRITY_LOG</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>RANK_TOPK</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>scatter</td>
+      <td>READ</td>
+      <td>100.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>COMPARE</td>
+      <td>55.6% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>22.2% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>COUNT_THRESH</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>EXTREMUM</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>16.7% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>bar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>COMPARE</td>
+      <td>88.9% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>EXTREMUM</td>
+      <td>16.7% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>INTEGRITY_LOG</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>gbar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>COMPARE</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>COUNT_THRESH</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>hbar</td>
+      <td>READ</td>
+      <td>11.1% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>COMPARE</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>COUNT_THRESH</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>3</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>INTEGRITY_LOG</td>
+      <td>33.3% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>66.7% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>9</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>line</td>
+      <td>TREND_MAXJUMP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>COMPARE</td>
+      <td>62.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>COMPUTE_RATIO</td>
+      <td>12.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>COUNT_THRESH</td>
+      <td>28.6% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>EXTREMUM</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>INTEGRITY_LOG</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>80.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>mline</td>
+      <td>TREND_MAXJUMP</td>
+      <td>14.3% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>COMPARE</td>
+      <td>62.5% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>COMPUTE_DIFF</td>
+      <td>25.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>EXTREMUM</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>LEGEND_LOOKUP</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>5</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>sbar</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>COMPARE</td>
+      <td>75.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>COMPUTE_DIFF</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>COMPUTE_RATIO</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>COUNT_THRESH</td>
+      <td>25.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>EXTREMUM</td>
+      <td>57.1% <span class="badge">low-n</span></td>
+      <td>7</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>INTEGRITY_LOG</td>
+      <td>75.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>INTEGRITY_TRUNC</td>
+      <td>50.0% <span class="badge">low-n</span></td>
+      <td>6</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>RANK_TOPK</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>4</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>scatter</td>
+      <td>READ</td>
+      <td>0.0% <span class="badge">low-n</span></td>
+      <td>8</td>
+    </tr>
+    
+  </table>
+
+  <h2>4. Perception vs Reasoning Decomposition</h2>
+  <table>
+    <tr><th>Model</th><th>Decomposed Items</th><th>Probe Acc</th><th>Parent Acc</th><th>Gap</th><th>Consistent</th><th>Perception Err</th><th>Arithmetic Err</th><th>Lucky Correct</th></tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>224</td>
+      <td>1.7%</td>
+      <td>12.5%</td>
+      <td>-10.8%</td>
+      <td>0</td>
+      <td>196</td>
+      <td>0</td>
+      <td>28</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>8</td>
+      <td>96.2%</td>
+      <td>100.0%</td>
+      <td>-3.9%</td>
+      <td>8</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>6</td>
+      <td>82.3%</td>
+      <td>50.0%</td>
+      <td>+32.4%</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>224</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>+0.0%</td>
+      <td>224</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>224</td>
+      <td>4.8%</td>
+      <td>22.3%</td>
+      <td>-17.5%</td>
+      <td>0</td>
+      <td>173</td>
+      <td>1</td>
+      <td>50</td>
+    </tr>
+    
+  </table>
+
+  <h2>5. Image Necessity Controls &amp; Metamorphic Consistency</h2>
+  
+  <div class="fig"><img src="fig_controls.png" alt="Controls Comparison"></div>
+  
+  <table>
+    <tr><th>Model</th><th>Blind Acc</th><th>Mismatched Acc</th><th>Paraphrase Spread</th><th>Metamorphic Consistency</th></tr>
+    
+    
+    
+    
+    
+    <tr>
+      <td>first_option</td>
+      <td>18.8% (n=80)</td>
+      <td>18.8% (n=80)</td>
+      <td>0.0%</td>
+      <td>83.3% (n=60)</td>
+    </tr>
+    
+    
+    
+    
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+    
+    
+    
+    
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>N/A</td>
+    </tr>
+    
+    
+    
+    
+    
+    <tr>
+      <td>oracle</td>
+      <td>17.5% (n=80)</td>
+      <td>18.8% (n=80)</td>
+      <td>0.0%</td>
+      <td>100.0% (n=60)</td>
+    </tr>
+    
+    
+    
+    
+    
+    <tr>
+      <td>random</td>
+      <td>20.0% (n=80)</td>
+      <td>22.5% (n=80)</td>
+      <td>0.0%</td>
+      <td>0.0% (n=60)</td>
+    </tr>
+    
+  </table>
+
+  <h2>6. Integrity &amp; Truncated-Axis Sensitivity</h2>
+  <table>
+    <tr><th>Model</th><th>INTEGRITY_TRUNC Acc</th><th>INTEGRITY_LOG Acc</th><th>READ (Zero-Based)</th><th>READ (Truncated)</th></tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>60.9%</td>
+      <td>32.6%</td>
+      <td>10.7%</td>
+      <td>0.0%</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>N/A</td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+      <td>100.0%</td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>56.5%</td>
+      <td>51.2%</td>
+      <td>3.6%</td>
+      <td>0.0%</td>
+    </tr>
+    
+  </table>
+
+  <h2>7. Calibration &amp; Failure Taxonomy</h2>
+  <div class="grid">
+    
+    <div class="fig"><img src="fig_calibration.png" alt="Reliability Diagram"></div>
+    
+    
+    <div class="fig"><img src="fig_taxonomy.png" alt="Failure Taxonomy"></div>
+    
+  </div>
+  <table>
+    <tr><th>Model</th><th>ECE</th><th>Overconfident Wrong Rate (&ge;0.8)</th><th>Failure Breakdown</th></tr>
+    
+    <tr>
+      <td>first_option</td>
+      <td>0.3330</td>
+      <td>0.0%</td>
+      <td><code>{'CORRECT': 81, 'HALLUCINATED_VALUE': 44, 'LEGEND_SWAP': 20, 'NEIGHBOR_CONFUSION': 40, 'OFF_BY_ONE_CATEGORY': 13, 'OTHER': 55, 'PERCEPTION_ERROR': 196, 'ROUNDING_ONLY': 1, 'SCALE_MISREAD': 1, 'TRUNCATION_IGNORED': 34}</code></td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/anthropic/claude-haiku-4.5</td>
+      <td>0.0310</td>
+      <td>100.0%</td>
+      <td><code>{'CORRECT': 19, 'FORMAT_ERROR': 1, 'HALLUCINATED_VALUE': 1, 'OTHER': 1}</code></td>
+    </tr>
+    
+    <tr>
+      <td>openrouter/openai/gpt-4o-mini</td>
+      <td>0.1750</td>
+      <td>100.0%</td>
+      <td><code>{'ARITHMETIC_ERROR': 1, 'CORRECT': 9, 'PERCEPTION_ERROR': 2}</code></td>
+    </tr>
+    
+    <tr>
+      <td>oracle</td>
+      <td>0.0000</td>
+      <td>0.0%</td>
+      <td><code>{'CORRECT': 485}</code></td>
+    </tr>
+    
+    <tr>
+      <td>random</td>
+      <td>0.2753</td>
+      <td>0.0%</td>
+      <td><code>{'ARITHMETIC_ERROR': 1, 'CORRECT': 109, 'HALLUCINATED_VALUE': 48, 'LEGEND_SWAP': 21, 'NEIGHBOR_CONFUSION': 32, 'OFF_BY_ONE_CATEGORY': 18, 'OTHER': 59, 'PERCEPTION_ERROR': 173, 'ROUNDING_ONLY': 2, 'SCALE_MISREAD': 3, 'TRUNCATION_IGNORED': 19}</code></td>
+    </tr>
+    
+  </table>
+
+  <h2>8. Sample Failure Gallery</h2>
+  <div class="gallery">
+    
+    <div class="card">
+      <div><span class="badge badge-bad">HALLUCINATED_VALUE</span> <strong>random</strong> · bar / READ</div>
+      <p>In "Quarterly Revenue by Region", what is the Revenue (USD M) for France?</p>
+      <p class="sub">Gold: <strong>192.7</strong> · Predicted: <strong>135.4</strong></p>
+      <p class="sub">Image: <code>images/84e6258767fbaa0e.png</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">NEIGHBOR_CONFUSION</span> <strong>random</strong> · bar / EXTREMUM</div>
+      <p>Looking at "Quarterly Revenue by Region", which region reaches the maximum Revenue (USD M)?</p>
+      <p class="sub">Gold: <strong>France</strong> · Predicted: <strong>DACH</strong></p>
+      <p class="sub">Image: <code>images/84e6258767fbaa0e.png</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · bar / COMPUTE_DIFF</div>
+      <p>In "Quarterly Revenue by Region", how many USD M separate Mexico and DACH?</p>
+      <p class="sub">Gold: <strong>67.7</strong> · Predicted: <strong>159.6</strong></p>
+      <p class="sub">Image: <code>images/84e6258767fbaa0e.png</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · bar / COUNT_THRESH</div>
+      <p>In "Quarterly Revenue by Region", how many categories exceed the dashed red reference line (110.8)?</p>
+      <p class="sub">Gold: <strong>2</strong> · Predicted: <strong>0</strong></p>
+      <p class="sub">Image: <code>images/84e6258767fbaa0e.png</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · bar / COMPUTE_RATIO</div>
+      <p>What is the ratio of DACH to Mexico for Revenue (USD M) in "Quarterly Revenue by Region"?</p>
+      <p class="sub">Gold: <strong>1.7937</strong> · Predicted: <strong>189.5</strong></p>
+      <p class="sub">Image: <code>images/84e6258767fbaa0e.png</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">HALLUCINATED_VALUE</span> <strong>random</strong> · hbar / READ</div>
+      <p>In "Defect Rate by Manufacturing Plant", what is the Defects per 1k Units for Austin?</p>
+      <p class="sub">Gold: <strong>41.9</strong> · Predicted: <strong>108.5</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">NEIGHBOR_CONFUSION</span> <strong>random</strong> · hbar / EXTREMUM</div>
+      <p>In "Defect Rate by Manufacturing Plant", which plant has the highest Defects per 1k Units?</p>
+      <p class="sub">Gold: <strong>Monterrey</strong> · Predicted: <strong>Turin</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · hbar / COMPARE</div>
+      <p>Comparing Chennai-B and Leipzig in "Defect Rate by Manufacturing Plant", is Chennai-B greater than Leipzig?</p>
+      <p class="sub">Gold: <strong>False</strong> · Predicted: <strong>True</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · hbar / COMPUTE_DIFF</div>
+      <p>In "Defect Rate by Manufacturing Plant", how many per 1k separate Chennai-B and Leipzig?</p>
+      <p class="sub">Gold: <strong>11.6</strong> · Predicted: <strong>130.3</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · hbar / COUNT_THRESH</div>
+      <p>In "Defect Rate by Manufacturing Plant", how many categories exceed the dashed red reference line (24.95)?</p>
+      <p class="sub">Gold: <strong>3</strong> · Predicted: <strong>1</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">PERCEPTION_ERROR</span> <strong>random</strong> · hbar / COMPUTE_RATIO</div>
+      <p>In "Defect Rate by Manufacturing Plant", Gdansk is how many times Chennai-B in Defects per 1k Units?</p>
+      <p class="sub">Gold: <strong>5.6833</strong> · Predicted: <strong>138.5</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+    <div class="card">
+      <div><span class="badge badge-bad">OTHER</span> <strong>random</strong> · hbar / RANK_TOPK</div>
+      <p>Rank the 3 highest plant entries in "Defect Rate by Manufacturing Plant" (Defects per 1k Units), highest first.</p>
+      <p class="sub">Gold: <strong>['Monterrey', 'Austin', 'Gdansk']</strong> · Predicted: <strong>['Turin', 'Monterrey', 'Austin']</strong></p>
+      <p class="sub">Image: <code>images/fa538262ebef2657.jpg</code></p>
+    </div>
+    
+  </div>
+
+  <h2>9. Limitations</h2>
+  <ul>
+    <li>Charts are synthetic Vega-Lite plots across 7 chart types and English analyst templates.</li>
+    <li>Heuristic difficulty weights are paired with clustered logistic regression empirical fits when variance permits.</li>
+    <li>Mock baselines establish floor and ceiling; external model findings apply only to the exact evaluated versions and dates.</li>
+  </ul>
+</body>
+</html>
