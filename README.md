@@ -20,22 +20,58 @@ ChartTruth executes a deterministic five-stage factory plan where every generate
 | **4. Controlled Degradation & Evaluation** | `render/degrade.py`, `models/`, `controls.py` | Degrade clean rasters (`clean` / `mild` / `hard`) with a `>= 6 px` label-legibility guard; evaluate mocks + LiteLLM models plus blind, mismatched-image, and paraphrase controls. | `oracle = 100%`; `random` / `blind` near chance; cached JSON-only calls. |
 | **5. Statistical Analysis & Reporting** | `parse.py`, `grade.py`, `taxonomy.py`, `analyze.py`, `report.py` | Grade responses, tag failure modes, compute `spec_id`-clustered bootstrap 95% CIs, clustered logit difficulty, ECE calibration, and emit static HTML/Markdown reports. | Zero hand-typed numbers; rebuildable via `make report-cached`. |
 
-### Data Flow
+### Visual Architecture
 
-```text
-ChartSpec (stratified) ─► Vega-Lite SVG (normalized) ─► strip aria-*/role ─► SVGVerifier (R²>=0.999, <=0.5%)
-       │                                                                            │
-       ▼                                                                            ▼
-QuestionGenerator + Probes ◄────────────────── DualPathCheck (recompute from measured geometry)
-       │                                                                            │
-       ▼                                                                            ▼
-Clean PNG @2x ─► RasterConsistency (<=1.5px) ─► Degrader (clean/mild/hard, >=6px guard)
-       │
-       ▼
-Evaluate (Mocks + LiteLLM) + Controls (Blind, Mismatched, Paraphrase, Metamorphic)
-       │
-       ▼
-Analyze (DuckDB, Parquet, Cluster Bootstrap CI, Clustered Logit, ECE, Taxonomy) ─► Report (HTML/MD/PNG)
+```mermaid
+flowchart TD
+    classDef stage fill:#eff6ff,stroke:#2563eb,stroke-width:1.5px,color:#0f172a
+    classDef gate fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+    classDef reject fill:#fee2e2,stroke:#dc2626,stroke-width:1.5px,color:#7f1d1d
+    classDef out fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+
+    subgraph S1["1. Spec & Stratified Sampling"]
+        CFG["config/dataset.yaml + contexts.yaml"] --> SMP["Stratified Sampler (7 types x 9 axes)"]
+        SMP --> SPEC["Typed ChartSpec (Pydantic v2)"]
+    end
+
+    subgraph S2["2. Render & Dual-Path Verification"]
+        SPEC --> VL["Vega-Lite Renderer (vl-convert-python)"]
+        VL --> NORM["Normalized SVG (clip IDs normalized)"]
+        NORM --> STRIP["Strip aria-* & role Attributes"]
+        STRIP --> SVGV["SVG Geometry Verifier (R2 >= 0.999, err <= 0.5%)"]
+        NORM --> PNG["Clean PNG @2x"]
+        PNG --> RAST["Raster Consistency (OpenCV <= 1.5 px)"]
+    end
+
+    subgraph S3["3. Questions, Probes & Variants"]
+        SPEC --> QGEN["Question Generator (11 types x 3 paraphrases)"]
+        SVGV --> DUAL{"Dual-Path Agreement?"}
+        QGEN --> DUAL
+        DUAL -->|Mismatch| REJ["rejects.jsonl (Logged Audit Trail)"]
+        SVGV -->|Fail| REJ
+        RAST -->|Fail| REJ
+        DUAL -->|Match| PROBE["READ_PROBE Operands & Metamorphic Variants"]
+        RAST -->|Pass| DEG["Degrader (clean / mild / hard, >= 6 px guard)"]
+        PROBE --> DATA["Verified Dataset (items.jsonl + manifest.json)"]
+        DEG --> DATA
+    end
+
+    subgraph S4["4. Evaluation & Controls"]
+        DATA --> RUN["Model Runner (LiteLLM + diskcache + Mocks)"]
+        DATA --> CTRL["Controls (Blind, Mismatched Image, Paraphrase)"]
+        RUN --> PARSE["Parser + Deterministic Graders + Taxonomy"]
+        CTRL --> PARSE
+    end
+
+    subgraph S5["5. Analytics & Reporting"]
+        PARSE --> ANALYZE["Analyzer (DuckDB, Parquet, Cluster Bootstrap, Logit, ECE)"]
+        ANALYZE --> REP["Static Report (index.html, FINDINGS.md, EVAL_CARD.md, PNGs)"]
+    end
+
+    class CFG,SMP,SPEC,VL,NORM,STRIP,SVGV,PNG,RAST,QGEN,PROBE,DEG,RUN,CTRL,PARSE,ANALYZE stage
+    class DUAL gate
+    class REJ reject
+    class DATA,REP out
 ```
 
 ---
