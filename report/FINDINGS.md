@@ -1,4 +1,4 @@
-# Findings — ChartTruth v2
+# Findings — ChartTruth
 
 ## Headline
 

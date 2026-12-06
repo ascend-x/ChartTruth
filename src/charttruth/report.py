@@ -27,7 +27,7 @@ def write_report(results_dir: Path, report_dir: Path) -> None:
 
 
 def _write_findings_md(analysis: dict[str, Any], out_path: Path) -> None:
-    lines: list[str] = ["# Findings — ChartTruth v2", "", "## Headline", ""]
+    lines: list[str] = ["# Findings — ChartTruth", "", "## Headline", ""]
     for model, m in sorted(analysis.get("headline", {}).items()):
         lines.append(
             f"- **{model}**: {m['accuracy']:.1%} "

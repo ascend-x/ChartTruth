@@ -1,4 +1,4 @@
-# Architecture & Design Decisions — ChartTruth v2
+# Architecture & Design Decisions — ChartTruth
 
 1. **Vega-Lite (`vl-convert-python`) over raw Pillow/matplotlib rendering:** Declarative specs compile deterministically to SVG + 2x PNG without a headless browser. Every axis tick, label, legend swatch, and mark path has inspectable SVG structure (`role-axis`, `mark-rect`, `mark-symbol`, `mark-line`).
 2. **Clip-path ID normalization (`normalize_svg_ids`):** Vega assigns clip-path IDs (`clip1`, `clip2`...) from a process-global counter, causing identical specs to produce non-identical SVG strings across runs. Normalizing IDs per document guarantees byte-identical SVG reproducibility (`make repro`).

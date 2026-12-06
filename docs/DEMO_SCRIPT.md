@@ -1,4 +1,4 @@
-# ChartTruth v2 — Walkthrough Demo Script (4–5 min)
+# ChartTruth — Walkthrough Demo Script (4–5 min)
 
 | Time | Command / View | Narrative |
 |---|---|---|

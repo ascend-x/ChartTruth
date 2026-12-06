@@ -1,4 +1,4 @@
-# ChartTruth v2 — Verified Chart-Reasoning Stress-Test Factory
+# ChartTruth — Verified Chart-Reasoning Stress-Test Factory
 
 Innodata AI Hackathon · **Track 2 (Visual Task Factory)**
 

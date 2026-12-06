@@ -21,7 +21,7 @@ from .spec import EvalResult, export_schemas
 from .taxonomy import classify_failure_mode
 from .verify import check_raster_consistency, verify_svg
 
-app = typer.Typer(help="ChartTruth v2 — Verified Chart-Reasoning Stress-Test Factory")
+app = typer.Typer(help="ChartTruth — Verified Chart-Reasoning Stress-Test Factory")
 
 
 def _load_models_list(models_arg: str | None, config_path: Path | None = None) -> list[str]:

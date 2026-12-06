@@ -1,4 +1,4 @@
-# Technical Explanation — ChartTruth v2
+# Technical Explanation — ChartTruth
 
 ## 1. Problem Statement & Practical Impact
 Analysts, business teams, and automated workflows increasingly rely on multimodal AI models to extract numbers, compare categories, and check visual integrity in charts. A silent misread (for instance, ignoring a truncated y-axis or rounding a bar to the nearest gridline) directly causes flawed decisions. ChartTruth generates **verified, controllable, reproducible** chart-reasoning tasks and diagnoses **where each model succeeds and where it fails**.

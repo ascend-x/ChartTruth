@@ -1,6 +1,6 @@
 # AGENTS.md — Instructions for the coding agent (v2)
 
-You are building **ChartTruth v2**, a Track 2 (Visual Task Factory) submission for the Innodata AI Hackathon. Deadline: **6 Dec 2026, 11:59 PM IST**. Keep the repo runnable at every step.
+You are building **ChartTruth**, a Track 2 (Visual Task Factory) submission for the Innodata AI Hackathon. Deadline: **6 Dec 2026, 11:59 PM IST**. Keep the repo runnable at every step.
 
 ## Read first (treat as the specification)
 `00_README_START_HERE.md`, `01_ARCHITECTURE.md`, `02_SPEC_TASKS_AND_GROUND_TRUTH.md`, `03_IMPLEMENTATION_PLAN.md`, `05_VALIDATION_AND_EVAL.md`, `06_SUBMISSION_PACKAGE.md`. If something is ambiguous, pick the simplest option consistent with the docs and log it in `docs/DECISIONS.md`.

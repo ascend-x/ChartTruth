@@ -1,4 +1,4 @@
-# Validation Evidence — ChartTruth v2
+# Validation Evidence — ChartTruth
 
 All checks below were executed inside the `chart-truth-charttruth` Docker container (`python:3.12-slim`) and are reproducible via `Makefile` targets.
 
